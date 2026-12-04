@@ -171,7 +171,7 @@ async function executeHQScan(mode = 'quality') {
   // Robust Fallback for HQ Scan states
   const FallbackStates = { loading: "Cargando...", saving: "Guardando...", success: "Listo!", error: "Error: " };
   const I18nSafe = window.I18n || { es: { overlay: { states: FallbackStates } } };
-  const T = (I18nSafe[AppState.language]?.overlay?.states) || I18nSafe.es?.overlay?.states || FallbackStates;
+  const T = (I18nSafe[AppState.language]?.overlay?.states) || I18nSafe.en?.overlay?.states || FallbackStates;
 
   // Utilidad de zoom cross-browser: Chrome y Firefox 126+ soportan CSS `zoom`.
   // NOTA: transform:scale fue descartado porque es visual-only (no genera reflow),
@@ -520,15 +520,15 @@ const Interface = {
       chrome.storage.local.get(['language'], (res) => {
         if (chrome.runtime.lastError) {
           // Contexto inválido: usar idioma por defecto y continuar
-          AppState.language = 'es';
+          AppState.language = window.I18n ? window.I18n.detect() : 'en';
         } else {
-          AppState.language = (res && res.language) || 'es';
+          AppState.language = (res && res.language) || (window.I18n ? window.I18n.detect() : 'en');
         }
         Interface.draw(docId, isEmbed);
       });
     } catch (e) {
       // Contexto de extensión ya no es válido: renderizar con fallback
-      AppState.language = 'es';
+      AppState.language = window.I18n ? window.I18n.detect() : 'en';
       Interface.draw(docId, isEmbed);
     }
   },
@@ -573,7 +573,7 @@ const Interface = {
       }
     };
     const I18nSafe = window.I18n || FallbackI18n;
-    const T = (I18nSafe[AppState.language] && I18nSafe[AppState.language].overlay) ? I18nSafe[AppState.language].overlay : (I18nSafe.es?.overlay || FallbackI18n.es.overlay);
+    const T = (I18nSafe[AppState.language] && I18nSafe[AppState.language].overlay) ? I18nSafe[AppState.language].overlay : (I18nSafe.en?.overlay || FallbackI18n.es.overlay);
 
     const overlay = document.createElement('div');
     overlay.id = 'sdl-overlay';
