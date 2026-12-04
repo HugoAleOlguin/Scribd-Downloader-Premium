@@ -15,9 +15,9 @@ const StateManager = {
         try {
             const result = await chrome.storage.local.get(['automationState', 'language']);
             const state = result.automationState || { tabId: null, docUrl: null, docName: '', active: false };
-            return { ...state, language: result.language || 'es' };
+            return { ...state, language: result.language || I18n.detect() };
         } catch (e) {
-            return { tabId: null, docUrl: null, docName: '', active: false, language: 'es' };
+            return { tabId: null, docUrl: null, docName: '', active: false, language: I18n.detect() };
         }
     },
     set: async (state) => {
@@ -136,7 +136,7 @@ chrome.tabs.onUpdated.addListener(async (tabId, changeInfo) => {
 // ─── Lógica del autopilot (se serializa y ejecuta en la pestaña destino) ──────
 function injectAutopilot(urlToPaste, langCode, Translations, docName) {
     const currentUrl = window.location.href;
-    const T = Translations[langCode]?.toast || Translations['es'].toast;
+    const T = Translations[langCode]?.toast || Translations['en'].toast;
 
     const updateStatusUI = (step, title, status, type = "info", customHelp = null) => {
         let container = document.getElementById('spd-ui-root');

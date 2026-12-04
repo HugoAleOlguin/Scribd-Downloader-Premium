@@ -22,28 +22,22 @@ function updateUI(lang) {
     document.getElementById('txt-footer').innerText = t.footer;
 
     // Toggle Buttons
-    if (lang === 'es') {
-        document.getElementById('btn-es').classList.add('active');
-        document.getElementById('btn-en').classList.remove('active');
-    } else {
-        document.getElementById('btn-es').classList.remove('active');
-        document.getElementById('btn-en').classList.add('active');
-    }
+    document.querySelectorAll('.lang-btn').forEach(b =>
+        b.classList.toggle('active', b.id === 'btn-' + lang));
 }
 
 document.addEventListener('DOMContentLoaded', () => {
     // Load saved preference
     chrome.storage.local.get(['language'], (result) => {
-        const lang = result.language || 'es'; // Default ES
+        const lang = result.language || window.I18n.detect(); // Default: browser language
         updateUI(lang);
     });
 
     // Listeners
-    document.getElementById('btn-es').addEventListener('click', () => {
-        chrome.storage.local.set({ language: 'es' }, () => updateUI('es'));
-    });
-
-    document.getElementById('btn-en').addEventListener('click', () => {
-        chrome.storage.local.set({ language: 'en' }, () => updateUI('en'));
+    document.querySelectorAll('.lang-btn').forEach(b => {
+        const lang = b.id.replace('btn-', '');
+        b.addEventListener('click', () => {
+            chrome.storage.local.set({ language: lang }, () => updateUI(lang));
+        });
     });
 });

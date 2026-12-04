@@ -183,8 +183,101 @@ const I18n = {
             },
             error_timeout: { title: "Request Timed Out", desc: "The external server took too long. Close this tab and try again in a few minutes." }
         }
+    },
+    it: {
+        popup: {
+            title: "Scribd Premium",
+            subtitle: "Downloader di documenti",
+            status: "Pronta all'uso",
+            how_to: "COME FUNZIONA?",
+            step1: "Apri qualsiasi documento <strong>Scribd</strong> che vuoi salvare (libro, appunti, presentazione, ecc.).",
+            step2: "Comparirà un <strong>pannello flottante</strong> sullo schermo. Se non lo vedi, ricarica la pagina.",
+            step3: "Clicca <strong>'Estrai dal server'</strong> come metodo principale, oppure <strong>'Download esterno'</strong> come alternativa.",
+            footer: "v2.9.0 — Open Source"
+        },
+        overlay: {
+            title: "⚡ Scribd Premium",
+            id: "ID:",
+            file: "File:",
+            pages: "Pagine:",
+            analyzing: "Conteggio pagine...",
+            activate: "Vai alla modalità download",
+            hq_native_btn: "Estrai dal server",
+            hq_native_sub: "Qualità originale",
+            hq_native_badge: "OTTIMALE",
+            hq_native_tooltip: "Scarica le immagini originali del documento direttamente dal server per mantenere la massima qualità.",
+            hq_fit_btn: "Scansione secondaria",
+            hq_fit_sub: "Cattura a schermo intero",
+            hq_fit_badge: "STANDARD",
+            hq_fit_tooltip: "Cattura lo schermo del documento. Usa questa opzione se l'estrazione dal server non è disponibile.",
+            hq_btn: "Estrazione Premium",
+            hq_badge: "CONSIGLIATO",
+            hq_tooltip: "Scarica ogni pagina originale per creare un PDF fedele.",
+            adv_opts: "Opzione alternativa",
+            vec_btn: "Download esterno",
+            vec_badge: "Qualità migliore",
+            vec_tooltip: "Ti porta su un servizio di terze parti per scaricare il PDF in un colpo solo. Molto veloce, ma non sempre funziona.",
+            large_doc_warning: "⚠️ Documento lungo ({pages} pagine): l'estrazione richiederà parecchio tempo. Puoi provare prima 'Download esterno'.",
+            hq_long_warning: "Estrazione avviata. Non chiudere questa scheda.",
+            states: {
+                loading: "Preparazione dell'estrazione...",
+                saving: "Generazione del PDF finale...",
+                success: "PDF salvato correttamente!",
+                error: "Qualcosa è andato storto: "
+            },
+            errors: {
+                pdf_lib: "Ricarica la pagina e riprova.",
+                no_pages: "Nessuna pagina accessibile trovata.",
+                capture: "Impossibile elaborare la cattura della scheda."
+            },
+            feedback_pause: "⚠️ Tieni aperta questa scheda",
+            feedback_desc: "Puoi usare il PC o cambiare finestra, ma non chiudere questa scheda finché il processo non termina.",
+            feedback_err_title: "⚠️ Estrazione interrotta",
+            feedback_err_desc: "Riprova assicurandoti di non chiudere la scheda.",
+            feedback_err_help: "Se il problema persiste:<br/><a href='https://github.com/HugoAleOlguin/Scribd-Downloader-Premium/issues' target='_blank' style='color:#60a5fa; text-decoration:underline;'>Segnalalo su GitHub</a> o <a href='https://www.reddit.com/user/Hugo_Ale_Olguin_/' target='_blank' style='color:#60a5fa; text-decoration:underline;'>Scrivimi su Reddit</a>"
+        },
+        toast: {
+            init: { title: "Avvio", desc: "Connessione al server..." },
+            verify: { title: "Controllo di sicurezza", desc: "Superamento automatico della protezione Cloudflare..." },
+            verify_manual: {
+                title: "Azione richiesta",
+                desc: "Cloudflare ha bisogno del tuo aiuto. Completa il captcha nella pagina: il download riprenderà automaticamente.",
+                help: "<b>Cosa fare?</b><br/>Clicca la casella di verifica Cloudflare visibile nella pagina. Una volta completata, l'estensione proseguirà da sola.<br/><br/>Se non compare nessuna casella, ricarica la pagina e riprova."
+            },
+            verify_done: { title: "Verifica completata", desc: "Accesso al documento..." },
+            wait: { title: "Generazione del link di download", desc: "In attesa della risposta del server esterno..." },
+            wait_timeout: {
+                title: "Il server ci sta mettendo troppo",
+                desc: "Il server esterno non ha generato il link in tempo. Puoi chiudere questa scheda e riprovare, oppure usare 'Smart Scan (HQ)'.",
+                help: "<b>Cos'è successo?</b><br/>Il server di download esterno è occupato o il documento è temporaneamente non disponibile.<br/><br/>👉 <b>Opzioni:</b><br/>• Chiudi questa scheda e clicca di nuovo 'Original PDF' tra qualche minuto.<br/>• Usa <b>'Smart Scan (HQ)'</b> come alternativa affidabile."
+            },
+            redirect: { title: "Reindirizzamento", desc: "Avvio della fase finale di download..." },
+            analyzing: { title: "Analisi del documento", desc: "Ricerca del file PDF..." },
+            validating: { title: "Verifica integrità", desc: "Controllo di dimensione e formato del file..." },
+            success: { title: "Documento pronto!", desc: "Il download è iniziato. Buona lettura!" },
+            error_detected: {
+                title: "Documento non disponibile",
+                desc: "Il server indica che questo documento non può essere scaricato.",
+                help: "<b>Cos'è successo?</b><br/>Il server esterno non ha questo documento disponibile come PDF originale.<br/><br/>👉 <b>Soluzione:</b> usa l'opzione <b>'Smart Scan (HQ)'</b> per catturarlo pagina per pagina. Funziona con quasi tutti i documenti."
+            },
+            error_damaged: {
+                title: "File non disponibile",
+                desc: "Il PDF originale è vuoto o danneggiato.",
+                help: "<b>Download non riuscito:</b><br/>Il file PDF originale non è disponibile o è danneggiato sul server esterno.<br/><br/>👉 <b>Soluzione:</b> chiudi questa scheda e usa l'opzione <b>'Smart Scan (HQ)'</b> nel pannello dell'estensione. Questo metodo alternativo funziona con quasi tutti i documenti."
+            },
+            error_timeout: { title: "Tempo scaduto", desc: "Il server esterno ci ha messo troppo. Chiudi questa scheda e riprova tra qualche minuto." }
+        }
     }
 };
+
+
+I18n.detect = function () {
+    try {
+        const l = ((typeof navigator !== "undefined" && navigator.language) || "en").slice(0, 2).toLowerCase();
+        return I18n[l] ? l : "en";
+    } catch (e) { return "en"; }
+};
+Object.defineProperty(I18n, "detect", { enumerable: false });
 
 // Exportar para distintos contextos de ejecución
 if (typeof module !== 'undefined' && module.exports) {
