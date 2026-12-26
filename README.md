@@ -186,3 +186,13 @@ Made with ❤️ by **[HugoAleOlguin](https://github.com/HugoAleOlguin)**
 [⭐ Star on GitHub](https://github.com/HugoAleOlguin/Scribd-Downloader-Premium) · [🐛 Report a bug](https://github.com/HugoAleOlguin/Scribd-Downloader-Premium/issues) · [📋 Changelog](CHANGELOG.md)
 
 </div>
+
+---
+
+## 📸 Capturas
+
+<p align="center">
+  <img src="https://hugoaleolguin.github.io/assets/screenshots/scribd/scribd%20(1).webp" width="260" alt="Scribd Downloader 1" />
+  <img src="https://hugoaleolguin.github.io/assets/screenshots/scribd/scribd%20(2).webp" width="260" alt="Scribd Downloader 2" />
+  <img src="https://hugoaleolguin.github.io/assets/screenshots/scribd/scribd%20(3).webp" width="260" alt="Scribd Downloader 3" />
+</p>
